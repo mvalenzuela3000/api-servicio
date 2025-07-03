@@ -10,8 +10,8 @@ class parSubadministracionTributaria extends Model
     //
     protected $table = 'parametricas.par_subadministraciones_tributarias';
 
-    // public function AlzRecursoAlzada(): HasMany
-    // {
-    //     return $this->hasMany(AlzRecursoAlzada::class, 'id_subadministracion_tributaria', 'id');
-    // }
+    public function AlzRecursoAlzada(): HasMany
+    {
+        return $this->hasMany(AlzRecursoAlzada::class, 'id_subadministracion_tributaria', 'id');
+    }
 }
