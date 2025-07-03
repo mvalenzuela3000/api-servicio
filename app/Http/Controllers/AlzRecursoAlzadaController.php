@@ -24,7 +24,8 @@ class AlzRecursoAlzadaController extends Controller
             'parSubadministracionTributaria' => function ($query) {
                 $query->select('id', 'descripcion');
             }
-        ])->paginate(1);
+        ])->select('id','razon_social')->paginate(1);
+        // ])->select('id','razon_social','id_subadministracion_tributaria')->paginate(1);
         // ])->get();
         return response()->json(["recursoAlzada" => $recursoAlzada]);
     }
