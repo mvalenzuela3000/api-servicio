@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AlzRecursoAlzada extends Model
 {
-    //
+    // 1 parametricaSubAdministracionTributaria tiene N alzadas
     protected $table = 'alzada.alz_recursos_alzada';
 
     public function parSubadministracionTributaria(): BelongsTo
