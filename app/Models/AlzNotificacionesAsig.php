@@ -13,7 +13,8 @@ class AlzNotificacionesAsig extends Model
     protected function casts(): array
     {
         return [
-            'fecha_emision' => 'datetime:d-m-Y',
+            // 'fecha_emision' => 'datetime:d-m-Y',
+            'fecha_notifica' => 'datetime:d-m-Y',
         ];
     }
 
