@@ -15,7 +15,8 @@ class NotificacionResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'DESTINO'=>$this->parTiposActuaciones?->descripcion,
+            'DESTINO' => $this->parTiposDemandantes?->descripcion,
+            // 'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion->format('d-m-Y'),
             'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion,
         ];
     }

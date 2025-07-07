@@ -40,6 +40,4 @@ class AlzRecursoAlzada extends Model
     {
         return $this->belongsTo(tipoResolucion::class, 'id_tipo_resolucion', 'id');
     }
-
-
 }
