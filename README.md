@@ -30,3 +30,10 @@ The Lumen framework is open-sourced software licensed under the [MIT license](ht
 $app->withEloquent(); de app.php
 
 http://127.0.0.1:8000/aduana/alzada/tipo/cadena
+
+# wiki
+La Solución Correcta para Lumen: Usar Accessors
+
+La forma tradicional y 100 \% compatible con Lumen para formatear atributos antes de que se serialicen es usar Accessors. Un accessor es un método en tu modelo que te permite manipular un atributo antes de devolverlo.
+
+
