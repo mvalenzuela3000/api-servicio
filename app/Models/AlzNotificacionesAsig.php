@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -10,17 +11,12 @@ class AlzNotificacionesAsig extends Model
     //
     protected $table = 'alzada.alz_notificaciones';
 
-    protected function casts(): array
+    public function getFechaHoraNotificacionAttribute($value): ?string
     {
-        return [
-            // 'fecha_hora_notificacion' => 'datetime',
-            'fecha_hora_notificacion' => 'datetime:d-m-Y',
-        ];
+        // Si el valor no es nulo, lo parseamos con Carbon y lo formateamos.
+        // El casting previo ya nos da un objeto Carbon, pero es buena práctica verificar.
+        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
     }
-
-    // protected $casts = [
-    //     'fecha_hora_notificacion' => 'date:d/m/Y',
-    // ];
 
     public function alzActuaciones(): BelongsTo {
         return $this->belongsTo(alzActuaciones::class, 'id_actuacion', 'id');
