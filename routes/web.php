@@ -21,3 +21,7 @@ $router->get('/aduana/alzada/{tipo}/{cadena}', [
     // que use nuestro AuthController
     'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlzNew'
 ]);
+$router->get('/impuestos/alzada/{tipo}/{cadena}', [
+    // que use nuestro AuthController
+    'uses'=> 'AlzRecursoAlzadaController@listadoAlzImpuestoAlzNew'
+]);

@@ -38,6 +38,11 @@ class AlzRecursoAlzada extends Model
     {
         return $value ? Carbon::parse($value)->format('d-m-Y') : null;
     }
+    public function getFechaPresentacionAttribute($value): ?string
+    {
+        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+    }
+
     
     // definimos que un recurso de alzada pertenece a una par. Subadministracion Tributaria
     public function parSubadministracionTributaria(): BelongsTo

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\AduanaAlzadaResource;
+use App\Http\Resources\ImpuestosAlzadaResource;
 use App\Models\AlzRecursoAlzada;
 use App\Models\parSubadministracionTributaria;
 use Illuminate\Http\Request;
@@ -56,5 +57,24 @@ class AlzRecursoAlzadaController extends Controller
         $recursosAlzada = $recursosAlzada->select('id', 'numero_recurso_alzada', 'id_subadministracion_tributaria', 'razon_social', 'numero_res_alzada', 'fecha_respuesta_administracion', 'fecha_vencimiento', 'id_tipo_resolucion')
             ->get();
         return AduanaAlzadaResource::collection($recursosAlzada);
+    }
+    
+    public function listadoAlzImpuestoAlzNew($tipo, $cadena)
+    {
+        $idAdministracion = 2;
+        $recursosAlzada = AlzRecursoAlzada::with([
+            'parSubadministracionTributaria' => function ($query) {
+                $query->select('id', 'descripcion');
+            },
+        ]);
+        $recursosAlzada = $recursosAlzada->where('numero_recurso_alzada', base64_decode($cadena));
+        $recursosAlzada = $recursosAlzada->select('id', 'numero_recurso_alzada', 'fecha_presentacion')
+            ->get();
+        return ImpuestosAlzadaResource::collection($recursosAlzada);
+        // return response()->json($recursosAlzada);
+        // return response()->json([
+        //     "tipo"=>$tipo,
+        //     "cadena"=>$cadena,
+        // ]);
     }
 }
