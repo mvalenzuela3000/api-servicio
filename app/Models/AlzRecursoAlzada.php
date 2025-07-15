@@ -64,4 +64,8 @@ class AlzRecursoAlzada extends Model
     {
         return $this->belongsTo(tipoResolucion::class, 'id_tipo_resolucion', 'id');
     }
+
+    public function memoriales(): HasMany {
+        return $this->hasMany(memoriales::class, 'id_recurso_alzada', 'id');
+    }
 }

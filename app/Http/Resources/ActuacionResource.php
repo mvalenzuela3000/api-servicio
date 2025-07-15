@@ -15,7 +15,8 @@ class ActuacionResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'TIPO' => $this->parTiposActuaciones->descripcion,
+            'TIPO' => $this->parTiposActuaciones?->descripcion,
+            // 'id' => $this->parTiposActuaciones?->id,
             // 'FECHA_EMISION' => $this->fecha_emision->format('d/m/Y'),
             'FECHA_EMISION' => $this->fecha_emision,
             'NOTIFICACIONES' => NotificacionResource::collection($this->AlzNotificacionesAsig)
