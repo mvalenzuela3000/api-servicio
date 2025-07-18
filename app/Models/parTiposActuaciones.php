@@ -10,7 +10,13 @@ class parTiposActuaciones extends Model
     //
     protected $table = "parametricas.par_tipos_actuaciones";
 
-    public function alzActuaciones(): HasMany {
+    public function alzActuaciones(): HasMany
+    {
         return $this->hasMany(alzActuaciones::class, 'id_tipo_actuacion', 'id');
+    }
+
+    public function JerarquicoJerActuacion()
+    {
+        return $this->hasMany(JerarquicoJerActuacion::class, 'id_tipo_actuacion', 'id');
     }
 }

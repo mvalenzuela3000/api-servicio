@@ -60,12 +60,16 @@ class AlzRecursoAlzada extends Model
         return $this->hasMany(alzActuaciones::class, 'id_recurso_alzada', 'id');
     }
     // 
-    public function tipoResolucion(): BelongsTo
+    public function TipoResolucion(): BelongsTo
     {
-        return $this->belongsTo(tipoResolucion::class, 'id_tipo_resolucion', 'id');
+        return $this->belongsTo(TipoResolucion::class, 'id_tipo_resolucion', 'id');
     }
 
-    public function memoriales(): HasMany {
-        return $this->hasMany(memoriales::class, 'id_recurso_alzada', 'id');
+    public function Memorial(): HasMany {
+        return $this->hasMany(Memorial::class, 'id_recurso_alzada', 'id');
+    }
+
+    public function alzInterposicionJerarquico(): HasMany {
+        return $this->hasMany(alzInterposicionJerarquico::class, 'id_recurso_alzada', 'id');
     }
 }

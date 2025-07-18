@@ -19,13 +19,13 @@ $router->get('/', function () use ($router) {
 
 $router->get('/aduana/alzada/{tipo}/{cadena}', [
     // que use nuestro AuthController
-    'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlzNew'
+    'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlz'
 ]);
 $router->get('/aduana/jerarquico/{tipo}/{cadena}', [
     // que use nuestro AuthController
-    'uses'=> 'AlzRecursoAlzadaController@listadoJerAduanaJerNew'
+    'uses'=> 'AlzRecursoAlzadaController@listadoJerAduanaJer'
 ]);
 $router->get('/impuestos/alzada/{tipo}/{cadena}', [
     // que use nuestro AuthController
-    'uses'=> 'AlzRecursoAlzadaController@listadoAlzImpuestoAlzNew'
+    'uses'=> 'ImpuestosController@listadoAlzImpuestoAlzNew'
 ]);

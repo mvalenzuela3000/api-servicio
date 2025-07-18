@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ImpuestosAlzadaResource extends JsonResource
+class ImpuestoAlzadaResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,9 +19,10 @@ class ImpuestosAlzadaResource extends JsonResource
             'NRO_EXPEDIENTE' => $this->numero_recurso_alzada,
             'FECHA_INTERPOSICION' => $this->fecha_presentacion,
             'ACTUACIONES' => ActuacionResource::collection($this->alzActuaciones),
-            'PRESENTACION' => MemorialResource::collection($this->memoriales),
+            // 'PRESENTACION' => MemorialResource::collection($this->Memorial),
+            'PRESENTACION' => $this->Memorial->first()->fecha_recepcion,
             'NRO_RESOLUCION_RECURSO_ALZADA' => $this->numero_res_alzada,
-            'FORMA_RESOLUCION_RECURSO_ALZADA' => $this->alzActuaciones->where('id_tipo_actuacion', 11)?->first()?->AlzNotificacionesAsig->count() > 0 ? $this->tipoResolucion?->descripcion : ''
+            'FORMA_RESOLUCION_RECURSO_ALZADA' => $this->alzActuaciones->where('id_tipo_actuacion', 11)?->first()?->AlzNotificacionesAsig->count() > 0 ? $this->TipoResolucion?->descripcion : ''
         ];
     }
 }

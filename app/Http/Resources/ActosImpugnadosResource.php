@@ -15,7 +15,7 @@ class ActosImpugnadosResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'TIPO'=>$this->parTipoActo->descripcion,
+            'TIPO' => $this->parTipoActo->descripcion,
             'NUMERO' => $this->numero_acto,
             'CITE' => $this->cite_acto
         ];

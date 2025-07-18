@@ -25,4 +25,8 @@ class AlzNotificacionesAsig extends Model
     public function parTiposDemandantes(): BelongsTo {
         return $this->belongsTo(parTiposDemandantes::class, 'id_tipo_demandante', 'id');
     }
+
+    public function JerarquicoJerActuacion(): BelongsTo {
+        return $this->belongsTo(JerarquicoJerActuacion::class, 'id_actuacion', 'id');
+    }
 }
