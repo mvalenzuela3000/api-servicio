@@ -171,7 +171,7 @@ class AlzRecursoAlzadaController extends Controller
                         'descripcion',
                     );
             },
-            'JerarquicoJerActuacion.AlzNotificacionesAsig' => function ($query) {
+            'JerarquicoJerActuacion.JerNotificacion' => function ($query) {
                 $query
                     ->select(
                         'id_actuacion', //abc
@@ -179,7 +179,7 @@ class AlzRecursoAlzadaController extends Controller
                         'id_tipo_demandante' //abd
                     );
             },
-            'JerarquicoJerActuacion.AlzNotificacionesAsig.parTiposDemandantes' => function ($query) {
+            'JerarquicoJerActuacion.JerNotificacion.parTiposDemandantes' => function ($query) {
                 $query
                     ->select(
                         'id', //abd

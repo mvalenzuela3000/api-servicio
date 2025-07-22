@@ -27,8 +27,13 @@ class JerarquicoJerActuacion extends Model
         return $this->belongsTo(parTiposActuaciones::class, 'id_tipo_actuacion', 'id');
     }
 
-    public function AlzNotificacionesAsig(): HasMany
+    // public function AlzNotificacionesAsig(): HasMany
+    // {
+    //     return $this->hasMany(AlzNotificacionesAsig::class, 'id_actuacion', 'id');
+    // }
+
+    public function JerNotificacion(): HasMany
     {
-        return $this->hasMany(AlzNotificacionesAsig::class, 'id_actuacion', 'id');
+        return $this->hasMany(JerNotificacion::class, 'id_actuacion', 'id');
     }
 }

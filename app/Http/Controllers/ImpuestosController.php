@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\ImpuestoAlzadaResource;
+use App\Http\Resources\ImpuestoJerarquicoResource;
 use App\Models\AlzRecursoAlzada;
+use App\Models\JerRecursoJerarquico;
 
 class ImpuestosController extends Controller
 {
-    public function listadoAlzImpuestoAlzNew($tipo, $cadena)
+    public function listadoAlzImpuestoAlz($tipo, $cadena)
     {
         $recursosAlzada = AlzRecursoAlzada::with([
             'alzActuaciones' => function ($query) {
@@ -88,5 +90,131 @@ class ImpuestosController extends Controller
             'id_tipo_resolucion')
         ->get();
         return ImpuestoAlzadaResource::collection($recursosAlzada);
+    }
+
+    public function listadoJerImpuestoJer($tipo, $cadena) {
+        // QUdJVC8wNTYwLzIwMjU = AGIT/0560/2025
+        // QUdJVC8wMTkyLzIwMjQ = AGIT/0192/2024
+        $recursosJerarquico = JerRecursoJerarquico::with([
+            'alzInterposicionJerarquico' => function ($query) {
+                $query
+                    ->select('id_recurso_jerarquico', 'id_recurso_alzada');
+            },
+            'alzInterposicionJerarquico.AlzRecursoAlzada' => function ($query) {
+                $query
+                    ->select('id', 'razon_social');
+            },
+            'alzInterposicionJerarquico.AlzRecursoAlzada.Memorial' => function ($query) {
+                // siempre debe estar presente el FK que relaciona el modelo principal con el modelo actual
+                $query->select('id_recurso_alzada', 'fecha_recepcion', 'id_motivo_memorial')
+                ->whereIn('id_motivo_memorial', [
+                    17,
+                    18,
+                ]);
+            },
+            'alzInterposicionJerarquico.AlzRecursoAlzada.Memorial.motivosMemorial' => function($query) {
+                $query->select('id', 'descripcion')
+                ->where('activo', 1)
+                /* ->whereIn('id', [
+                    17,
+                    18,
+                ]) */;
+            },
+            // estan saliendo mas alzActuaciones de la que deberian
+            'alzInterposicionJerarquico.AlzRecursoAlzada.alzActuaciones' => function ($query) {
+                $query
+                    ->select('id_recurso_alzada', 'id_tipo_actuacion', 'fecha_emision', 'id')
+                    ->where('estado', '>', 0)
+                    ->whereIn('id_tipo_actuacion', [
+                        3,
+                        5,
+                        8,
+                        9,
+                        41,
+                        11,
+                        19,
+                        21,
+                        114,
+                        500,
+                        501,
+                        502,
+                        503,
+                        12,
+                        16,
+                        56,
+                        57,
+                        25,
+                        31,
+                        30,
+                        26,
+                        28,
+                        27,
+                        29,
+                        61,
+                        60,
+                        86,
+                        58,
+                        59,
+                        87,
+                        85,
+                        100
+                    ])->orderBy('fecha_emision');
+            },
+            'TipoResolucion' => function ($query) {
+                $query
+                    ->select(
+                        'id', //xd
+                        'descripcion'
+                    );
+            },
+            'JerarquicoJerActuacion' => function ($query) {
+                $query
+                    ->select(
+                        'id', //abc
+                        'id_recurso_jerarquico',
+                        'fecha_emision',
+                        'id_tipo_actuacion', //REL
+                    );
+            },
+            'JerarquicoJerActuacion.parTiposActuaciones' => function ($query) {
+                $query
+                    ->select(
+                        'id', //REL
+                        'descripcion',
+                    );
+            },
+            'JerarquicoJerActuacion.JerNotificacion' => function ($query) {
+                $query
+                    ->select(
+                        'id_actuacion', //abc
+                        'fecha_hora_notificacion',
+                        'id_tipo_demandante' //abd
+                    );
+            },
+            'JerarquicoJerActuacion.JerNotificacion.parTiposDemandantes' => function ($query) {
+                $query
+                    ->select(
+                        'id', //abd
+                        'descripcion'
+                    );
+            },
+        ])
+        ->select(
+            'id',
+            'numero_recurso_jerarquico',
+            'fecha_vencimiento',
+            'numero_res_jerarquico',
+            'id_tipo_resolucion' //xd
+        )
+        ->where('numero_recurso_jerarquico', base64_decode($cadena))
+        ->get();
+        if ($tipo == 1) {
+            $recursosJerarquico = $recursosJerarquico->where('numero_recurso_jerarquico', base64_decode($cadena));
+        }
+        if ($tipo == 2) {
+            $recursosJerarquico = $recursosJerarquico->where('razon_social', 'ilike', '%' . base64_decode($cadena) . '%');
+        }
+        // dd($recursosJerarquico);
+        return ImpuestoJerarquicoResource::collection($recursosJerarquico);
     }
 }

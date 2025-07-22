@@ -13,4 +13,9 @@ class parTiposDemandantes extends Model
     public function AlzNotificacionesAsig(): HasMany {
         return $this->hasMany(AlzNotificacionesAsig::class, 'id_tipo_demandante','id');
     }
+
+    public function JerNotificacion() 
+    {
+        return $this->hasMany(JerNotificacion::class, 'id_tipo_demandante', 'id');
+    }
 }

@@ -27,5 +27,9 @@ $router->get('/aduana/jerarquico/{tipo}/{cadena}', [
 ]);
 $router->get('/impuestos/alzada/{tipo}/{cadena}', [
     // que use nuestro AuthController
-    'uses'=> 'ImpuestosController@listadoAlzImpuestoAlzNew'
+    'uses'=> 'ImpuestosController@listadoAlzImpuestoAlz'
+]);
+$router->get('/impuestos/jerarquico/{tipo}/{cadena}', [
+    // que use nuestro AuthController
+    'uses'=> 'ImpuestosController@listadoJerImpuestoJer'
 ]);

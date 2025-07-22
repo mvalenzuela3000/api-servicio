@@ -10,14 +10,19 @@ class Memorial extends Model
 {
     //
     protected $table = "comunes.memoriales";
-
+    
+    public function getFechaRecepcionAttribute($value): ?string
+    {
+        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+    }
+    
     public function alzRecursoAlzada(): BelongsTo
     {
         return $this->belongsTo(AlzRecursoAlzada::class, 'id_recurso_alzada', 'id');
     }
 
-    public function getFechaRecepcionAttribute($value): ?string
+    public function motivosMemorial() 
     {
-        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+        return $this->belongsTo(ParMotivoMemorial::class, 'id_motivo_memorial', 'id');
     }
 }

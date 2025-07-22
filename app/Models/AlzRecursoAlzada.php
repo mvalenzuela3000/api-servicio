@@ -68,7 +68,7 @@ class AlzRecursoAlzada extends Model
     public function Memorial(): HasMany {
         return $this->hasMany(Memorial::class, 'id_recurso_alzada', 'id');
     }
-
+    // ok
     public function alzInterposicionJerarquico(): HasMany {
         return $this->hasMany(alzInterposicionJerarquico::class, 'id_recurso_alzada', 'id');
     }

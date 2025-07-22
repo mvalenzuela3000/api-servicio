@@ -15,9 +15,13 @@ class ActuacionResource extends JsonResource
     public function toArray($request)
     {
         return [
+            /* 'TIPO' => match ($this->parTiposActuaciones?->descripcion) {
+                'AUTO DE RADICATORIA DEL RECURSO JERARQUICO' => 'FECHA_PRESENTACION_RECURSO_JERARQUICO',
+                'ALEGATOS ESCRITOS AT' => 'NOTIFICACION_ADMISION_RECURSO_JERARQUICO',
+                // Si ninguna de las anteriores coincide, devuelve la descripción original
+                default => $this->parTiposActuaciones?->descripcion,
+            }, */
             'TIPO' => $this->parTiposActuaciones?->descripcion,
-            // 'id' => $this->parTiposActuaciones?->id,
-            // 'FECHA_EMISION' => $this->fecha_emision->format('d/m/Y'),
             'FECHA_EMISION' => $this->fecha_emision,
             'NOTIFICACIONES' => NotificacionResource::collection($this->AlzNotificacionesAsig)
         ];

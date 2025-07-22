@@ -22,9 +22,9 @@ class AduanaJerarquicoResource extends JsonResource
             // 'ALZ_INTERPOSICION_JERARQUICO' => InterposicionJerarquicoResource::collection($this->alzInterposicionJerarquico),
             // no sirve
             /* 'RECURRENTE' => $this->alzInterposicionJerarquico->AlzRecursoAlzada->razon_social, */
-            'RECURRENTE' => $this->alzInterposicionJerarquico->map->AlzRecursoAlzada->pluck('razon_social'),
-            'ACTUACIONES_ALZADA' => ActuacionResource::collection($this->alzInterposicionJerarquico->map->AlzRecursoAlzada->map->alzActuaciones->map),
-            'ACTUACIONES_JERARQUICO' => ActuacionResource::collection($this->JerarquicoJerActuacion),
+            'RECURRENTE' => $this->alzInterposicionJerarquico->AlzRecursoAlzada->razon_social,
+            'ACTUACIONES_ALZADA' => ActuacionResource::collection($this->alzInterposicionJerarquico->AlzRecursoAlzada->alzActuaciones),
+            'ACTUACIONES_JERARQUICO' => ActuacionJerResource::collection($this->JerarquicoJerActuacion),
             'FECHA_ESTIMADA_PARA_LA_EMISION_DE_LA_RESOLUCION_DEL_RECURSO_JERARQUICO' => $this->fecha_vencimiento,
             'NRO_RESOLUCION_JERARQUICA' => $this->numero_res_jerarquico,
             'DETERMINACION_ASUMIDA_EN_LA_RESOLUCION_JERARQUICA' => $this->TipoResolucion?->descripcion,

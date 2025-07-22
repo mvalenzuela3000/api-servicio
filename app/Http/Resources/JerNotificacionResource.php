@@ -2,9 +2,10 @@
 
 namespace App\Http\Resources;
 
+use App\Models\AlzRecursoAlzada;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MemorialResource extends JsonResource
+class JerNotificacionResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -16,6 +17,8 @@ class MemorialResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'FECHA_PRESENTACION_MEMORIAL' => $this->fecha_recepcion];
+            'DESTINO' => $this->parTiposDemandantes?->descripcion,
+            'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion,
+        ];
     }
 }

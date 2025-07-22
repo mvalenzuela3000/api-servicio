@@ -11,10 +11,10 @@ class alzInterposicionJerarquico extends Model
     //
     protected $table = 'alzada.alz_interposiciones_jerarquico';
 
-    public function JerRecursoJerarquico(): BelongsTo
-    {
-        return $this->belongsTo(JerRecursoJerarquico::class, 'id_recurso_jerarquico', 'id');
-    }
+    // public function JerRecursoJerarquico(): BelongsTo
+    // {
+    //     return $this->belongsTo(JerRecursoJerarquico::class, 'id_recurso_jerarquico', 'id');
+    // }
     public function AlzRecursoAlzada(): BelongsTo
     {
         return $this->belongsTo(AlzRecursoAlzada::class, 'id_recurso_alzada', 'id');

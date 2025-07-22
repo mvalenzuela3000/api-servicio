@@ -18,15 +18,17 @@ class AlzNotificacionesAsig extends Model
         return $value ? Carbon::parse($value)->format('d-m-Y') : null;
     }
 
-    public function alzActuaciones(): BelongsTo {
+    public function alzActuaciones(): BelongsTo
+    {
         return $this->belongsTo(alzActuaciones::class, 'id_actuacion', 'id');
     }
 
-    public function parTiposDemandantes(): BelongsTo {
+    public function parTiposDemandantes(): BelongsTo
+    {
         return $this->belongsTo(parTiposDemandantes::class, 'id_tipo_demandante', 'id');
     }
 
-    public function JerarquicoJerActuacion(): BelongsTo {
-        return $this->belongsTo(JerarquicoJerActuacion::class, 'id_actuacion', 'id');
-    }
+    // public function JerarquicoJerActuacion(): BelongsTo {
+    //     return $this->belongsTo(JerarquicoJerActuacion::class, 'id_actuacion', 'id');
+    // }
 }

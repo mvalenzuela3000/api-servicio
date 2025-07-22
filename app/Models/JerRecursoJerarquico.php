@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class JerRecursoJerarquico extends Model
 {
@@ -17,9 +18,20 @@ class JerRecursoJerarquico extends Model
         return $value ? Carbon::parse($value)->format('d-m-Y') : null;
     }
 
-    public function alzInterposicionJerarquico(): HasMany
+    // public function alzInterposicionJerarquico(): HasOne
+    // {
+    //     /* "Este modelo pertenece a un alzInterposicionJerarquico. Para encontrarlo, 
+    //     usa el valor de la columna id de JerRecursoJerarquico
+    //     y búscalo en la columna id_recurso_jerarquico de la tabla alz_interposicion_jerarquicos" */
+    //     return $this->hasOne(alzInterposicionJerarquico::class, 'id_recurso_jerarquico', 'id');
+    // }
+
+    public function alzInterposicionJerarquico(): BelongsTo
     {
-        return $this->hasMany(alzInterposicionJerarquico::class, 'id_recurso_jerarquico', 'id');
+        /* "Este modelo pertenece a un alzInterposicionJerarquico. Para encontrarlo, 
+        usa el valor de la columna id de JerRecursoJerarquico
+        y búscalo en la columna id_recurso_jerarquico de la tabla alz_interposicion_jerarquicos" */
+        return $this->belongsTo(alzInterposicionJerarquico::class, 'id', 'id_recurso_jerarquico');
     }
 
     public function JerarquicoJerActuacion(): HasMany
