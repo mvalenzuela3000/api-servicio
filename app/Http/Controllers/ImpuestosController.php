@@ -6,11 +6,14 @@ use App\Http\Resources\ImpuestoAlzadaResource;
 use App\Http\Resources\ImpuestoJerarquicoResource;
 use App\Models\AlzRecursoAlzada;
 use App\Models\JerRecursoJerarquico;
+use Illuminate\Http\Request;
 
 class ImpuestosController extends Controller
 {
-    public function listadoAlzImpuestoAlz($tipo, $cadena)
+    public function listadoAlzImpuestoAlz(Request $request)
     {
+        $tipo = $request->input('tipo');
+        $cadena = $request->input('cadena');
         $recursosAlzada = AlzRecursoAlzada::with([
             'alzActuaciones' => function ($query) {
                 $query->select('id_recurso_alzada', 'id_tipo_actuacion', 'fecha_emision', 'id')
@@ -33,6 +36,7 @@ class ImpuestosController extends Controller
                         56,
                         57,
                         25,
+                        32,
                         31,
                         30,
                         26,
@@ -82,17 +86,21 @@ class ImpuestosController extends Controller
         }
         // siempre debe estar presente el FK que relaciona el modelo principal con el modelo actual
         $recursosAlzada = $recursosAlzada
-        ->select(
-            'id', 
-            'numero_recurso_alzada', 
-            'fecha_presentacion', 
-            'numero_res_alzada', 
-            'id_tipo_resolucion')
-        ->get();
+            ->select(
+                'id',
+                'numero_recurso_alzada',
+                'fecha_presentacion',
+                'numero_res_alzada',
+                'id_tipo_resolucion'
+            )
+            ->get();
         return ImpuestoAlzadaResource::collection($recursosAlzada);
     }
 
-    public function listadoJerImpuestoJer($tipo, $cadena) {
+    public function listadoJerImpuestoJer(Request $request)
+    {
+        $tipo = $request->input('tipo');
+        $cadena = $request->input('cadena');
         // QUdJVC8wNTYwLzIwMjU = AGIT/0560/2025
         // QUdJVC8wMTkyLzIwMjQ = AGIT/0192/2024
         $recursosJerarquico = JerRecursoJerarquico::with([
@@ -107,15 +115,15 @@ class ImpuestosController extends Controller
             'alzInterposicionJerarquico.AlzRecursoAlzada.Memorial' => function ($query) {
                 // siempre debe estar presente el FK que relaciona el modelo principal con el modelo actual
                 $query->select('id_recurso_alzada', 'fecha_recepcion', 'id_motivo_memorial')
-                ->whereIn('id_motivo_memorial', [
-                    17,
-                    18,
-                ]);
+                    ->whereIn('id_motivo_memorial', [
+                        17,
+                        18,
+                    ]);
             },
-            'alzInterposicionJerarquico.AlzRecursoAlzada.Memorial.motivosMemorial' => function($query) {
+            'alzInterposicionJerarquico.AlzRecursoAlzada.Memorial.motivosMemorial' => function ($query) {
                 $query->select('id', 'descripcion')
-                ->where('activo', 1)
-                /* ->whereIn('id', [
+                    ->where('activo', 1)
+                    /* ->whereIn('id', [
                     17,
                     18,
                 ]) */;
@@ -144,6 +152,7 @@ class ImpuestosController extends Controller
                         56,
                         57,
                         25,
+                        32,
                         31,
                         30,
                         26,
@@ -199,15 +208,15 @@ class ImpuestosController extends Controller
                     );
             },
         ])
-        ->select(
-            'id',
-            'numero_recurso_jerarquico',
-            'fecha_vencimiento',
-            'numero_res_jerarquico',
-            'id_tipo_resolucion' //xd
-        )
-        ->where('numero_recurso_jerarquico', base64_decode($cadena))
-        ->get();
+            ->select(
+                'id',
+                'numero_recurso_jerarquico',
+                'fecha_vencimiento',
+                'numero_res_jerarquico',
+                'id_tipo_resolucion' //xd
+            )
+            ->where('numero_recurso_jerarquico', base64_decode($cadena))
+            ->get();
         if ($tipo == 1) {
             $recursosJerarquico = $recursosJerarquico->where('numero_recurso_jerarquico', base64_decode($cadena));
         }

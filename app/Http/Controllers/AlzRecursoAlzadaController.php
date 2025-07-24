@@ -6,12 +6,15 @@ use App\Http\Resources\AduanaAlzadaResource;
 use App\Http\Resources\AduanaJerarquicoResource;
 use App\Models\AlzRecursoAlzada;
 use App\Models\JerRecursoJerarquico;
+use Illuminate\Http\Request;
 
 class AlzRecursoAlzadaController extends Controller
 {
     //
-    public function listadoAlzAduanaAlz($tipo, $cadena)
+    public function listadoAlzAduanaAlz(Request $request)
     {
+        $tipo = $request->input('tipo');
+        $cadena = $request->input('cadena');
         // estamos haciendo un llamado a todos los AlzRecursoAlzada
         $idAdministracion = 2;
         $recursosAlzada = AlzRecursoAlzada::with([
@@ -45,6 +48,7 @@ class AlzRecursoAlzadaController extends Controller
                         56,
                         57,
                         25,
+                        32,
                         31,
                         30,
                         26,
@@ -97,8 +101,10 @@ class AlzRecursoAlzadaController extends Controller
         return AduanaAlzadaResource::collection($recursosAlzada);
     }
     //
-    public function listadoJerAduanaJer($tipo, $cadena)
+    public function listadoJerAduanaJer(Request $request)
     {
+        $tipo = $request->input('tipo');
+        $cadena = $request->input('cadena');
         $recursosJerarquico = JerRecursoJerarquico::with([
             'alzInterposicionJerarquico' => function ($query) {
                 $query
@@ -132,6 +138,7 @@ class AlzRecursoAlzadaController extends Controller
                         56,
                         57,
                         25,
+                        32,
                         31,
                         30,
                         26,

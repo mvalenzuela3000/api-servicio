@@ -14,7 +14,7 @@ class JerarquicoJerActuacion extends Model
 
     public function getFechaEmisionAttribute($value): ?string
     {
-        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+        return $value ? Carbon::parse($value)->format('d/m/Y') : null;
     }
 
     public function JerRecursoJerarquico(): BelongsTo

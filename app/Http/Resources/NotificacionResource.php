@@ -16,7 +16,7 @@ class NotificacionResource extends JsonResource
     {
         return [
             'DESTINO' => $this->parTiposDemandantes?->descripcion,
-            // 'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion->format('d-m-Y'),
+            // 'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion->format('d/m/Y'),
             'FECHA_NOTIFICACION' => $this->fecha_hora_notificacion,
         ];
     }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources;
 
-use App\Models\AlzRecursoAlzada;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ImpuestoJerarquicoResource extends JsonResource

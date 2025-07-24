@@ -13,23 +13,33 @@
 |
 */
 
-$router->get('/', function () use ($router) {
+/* $router->get('/', function () use ($router) {
     return $router->app->version();
-});
+}); */
 
-$router->get('/aduana/alzada/{tipo}/{cadena}', [
+$router->post('/auth/login', [
     // que use nuestro AuthController
+    'uses'=> 'AuthController@authenticate'
+]);
+
+$router->group(
+    ['middleware'=>'jwt.auth'], 
+    // pasamos a la variable router de web.php como parametro no propio del closure
+    function () use ($router){
+        // dentro ponemos todas las rutas protegidas
+        /* $router->get('/users', 'UserController@index'); */
+        
+    }
+);
+$router->post('/aduana/alzada', [
     'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlz'
 ]);
-$router->get('/aduana/jerarquico/{tipo}/{cadena}', [
-    // que use nuestro AuthController
+$router->post('/aduana/jerarquico', [
     'uses'=> 'AlzRecursoAlzadaController@listadoJerAduanaJer'
 ]);
-$router->get('/impuestos/alzada/{tipo}/{cadena}', [
-    // que use nuestro AuthController
+$router->post('/impuestos/alzada', [
     'uses'=> 'ImpuestosController@listadoAlzImpuestoAlz'
 ]);
-$router->get('/impuestos/jerarquico/{tipo}/{cadena}', [
-    // que use nuestro AuthController
+$router->post('/impuestos/jerarquico', [
     'uses'=> 'ImpuestosController@listadoJerImpuestoJer'
 ]);

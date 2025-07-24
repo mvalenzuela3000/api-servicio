@@ -13,7 +13,7 @@ class Memorial extends Model
     
     public function getFechaRecepcionAttribute($value): ?string
     {
-        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+        return $value ? Carbon::parse($value)->format('d/m/Y') : null;
     }
     
     public function alzRecursoAlzada(): BelongsTo

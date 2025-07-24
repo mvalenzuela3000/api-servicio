@@ -12,7 +12,7 @@ class JerNotificacion extends Model
 
     public function getFechaHoraNotificacionAttribute($value): ?string
     {
-        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+        return $value ? Carbon::parse($value)->format('d/m/Y') : null;
     }
 
     public function JerarquicoJerActuacion()

@@ -15,7 +15,7 @@ class AlzNotificacionesAsig extends Model
     {
         // Si el valor no es nulo, lo parseamos con Carbon y lo formateamos.
         // El casting previo ya nos da un objeto Carbon, pero es buena práctica verificar.
-        return $value ? Carbon::parse($value)->format('d-m-Y') : null;
+        return $value ? Carbon::parse($value)->format('d/m/Y') : null;
     }
 
     public function alzActuaciones(): BelongsTo
