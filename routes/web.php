@@ -28,18 +28,17 @@ $router->group(
     function () use ($router){
         // dentro ponemos todas las rutas protegidas
         /* $router->get('/users', 'UserController@index'); */
-        
+        $router->post('/aduana/alzada', [
+            'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlz'
+        ]);
+        $router->post('/aduana/jerarquico', [
+            'uses'=> 'AlzRecursoAlzadaController@listadoJerAduanaJer'
+        ]);
+        $router->post('/impuestos/alzada', [
+            'uses'=> 'ImpuestosController@listadoAlzImpuestoAlz'
+        ]);
+        $router->post('/impuestos/jerarquico', [
+            'uses'=> 'ImpuestosController@listadoJerImpuestoJer'
+        ]);
     }
 );
-$router->post('/aduana/alzada', [
-    'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlz'
-]);
-$router->post('/aduana/jerarquico', [
-    'uses'=> 'AlzRecursoAlzadaController@listadoJerAduanaJer'
-]);
-$router->post('/impuestos/alzada', [
-    'uses'=> 'ImpuestosController@listadoAlzImpuestoAlz'
-]);
-$router->post('/impuestos/jerarquico', [
-    'uses'=> 'ImpuestosController@listadoJerImpuestoJer'
-]);

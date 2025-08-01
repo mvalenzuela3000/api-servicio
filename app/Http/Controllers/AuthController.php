@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\SegUsuario;
 use Firebase\JWT\JWT;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -21,7 +23,7 @@ class AuthController extends Controller
     {
         $payload = [
             // issue for token
-            "iss" => "api-youtube-jwt",
+            "iss" => "api-ait-jwt",
             // subject
             "sub" => $user->id,
             // tiempo cuando fue creado el jwt
@@ -47,18 +49,21 @@ class AuthController extends Controller
                 'error' => "El 'usuario' no existe"
             ], 400);
         }
-        // si la pass que estoy pasando es igual a la que tengo en la bd
-        if (Hash::check($this->request->input('password'), $user->password)) 
-        // && ($this->request->input('activo') >1 ))
-        {
+        try {
+            if($this->request->input('password') === Crypt::decrypt($user->password)) {
+                return response()->json([
+                    'token' => $this->jwt($user)
+                ], 200);
+            }
+        } catch (DecryptException $e) {
             return response()->json([
-                'token' => $this->jwt($user)
-            ], 200);
+                'error' => "Error del servidor"
+            ], 400);
         }
         return response()->json([
             'error' => 'El usuario o el password estan incorrectos.',
-            'msg' => $user,
-            'msg2' => $this->request->input('password'),
+            /* 'userFound' => $user,
+            'sentCredentials' => $this->request->input('password'), */
         ], 400);
     }
 }
