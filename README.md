@@ -25,18 +25,21 @@ If you discover a security vulnerability within Lumen, please send an e-mail to 
 
 The Lumen framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
+# Particularidades del desarrollo
+Consultar el documento Particularidades del Desarrollo.
 
-##
-$app->withEloquent(); de app.php
+## Inicialización del sistema
 
-http://127.0.0.1:8000/aduana/alzada/tipo/cadena
+### Requisitos
 
-# wiki
+Instalar todos los paquetes necesarios con:
+composer i
 
-El principal motivo por el que tu código no funciona como esperas es que estás aplicando la documentación de Laravel 11 a un proyecto en Lumen, y aunque Lumen usa muchos componentes de Laravel (como Eloquent), es un micro-framework y no incluye todas las funcionalidades "full-stack" de Laravel por defecto.
+Tener la version 8.4 de PHP.
 
-La Solución Correcta para Lumen: Usar Accessors
+!Generar el archivo .env con los credenciales necesarios definidos para este trabajo.
 
-La forma tradicional y 100 \% compatible con Lumen para formatear atributos antes de que se serialicen es usar Accessors. Un accessor es un método en tu modelo que te permite manipular un atributo antes de devolverlo.
+Generar una llave ssh en el sistema y agregarla al repositorio.
 
-
+## Inicio en servidor
+php artisan serve --host=0.0.0.0
