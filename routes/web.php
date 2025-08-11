@@ -13,10 +13,6 @@
 |
 */
 
-/* $router->get('/', function () use ($router) {
-    return $router->app->version();
-}); */
-
 $router->post('/auth/login', [
     // que use nuestro AuthController
     'uses'=> 'AuthController@authenticate'
@@ -26,8 +22,6 @@ $router->group(
     ['middleware'=>'jwt.auth'], 
     // pasamos a la variable router de web.php como parametro no propio del closure
     function () use ($router){
-        // dentro ponemos todas las rutas protegidas
-        /* $router->get('/users', 'UserController@index'); */
         $router->post('/aduana/alzada', [
             'uses'=> 'AlzRecursoAlzadaController@listadoAlzAduanaAlz'
         ]);

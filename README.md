@@ -28,6 +28,11 @@ The Lumen framework is open-sourced software licensed under the [MIT license](ht
 # Particularidades del desarrollo
 Consultar el documento Particularidades del Desarrollo.
 
+git ls-files --stage | grep -i tipoResolucion
+100644 a8c41ef89023ce2a5da12677b9d22dda82bc9deb 0       app/Models/tipoResolucion.php
+git mv app/Models/tipoResolucion.php app/Models/TipoResolucion.php
+git status
+
 ## Inicialización del sistema
 
 ### Requisitos
